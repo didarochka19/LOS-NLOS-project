@@ -585,7 +585,7 @@ export default function ContributeTab({ telemetry, notify, onRetrained }) {
             >
               {csvBusy ? t('csv.processing') : t('contribute.csvSubmitBtn')}
             </button>
-            <a className="btn-secondary w-full" href={api.csvTemplateUrl(true, 20)} download>
+            <a className="btn-secondary w-full" href={api.csvTemplateUrl(true, 20)} download="contribute_template_20.csv">
               {t('contribute.csvTemplateBtn')}
             </a>
           </div>

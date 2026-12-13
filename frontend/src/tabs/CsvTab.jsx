@@ -167,10 +167,10 @@ export default function CsvTab({ model, setModel, modelsInfo, notify }) {
 
           {/* Шаблоны для быстрой проверки на защите */}
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <a className="btn-secondary text-center" href={api.csvTemplateUrl(false, 60)} download>
+            <a className="btn-secondary text-center" href={api.csvTemplateUrl(false, 60)} download="unseen_unlabeled_60.csv">
               {t('csv.tplUnlabeled')}
             </a>
-            <a className="btn-secondary text-center" href={api.csvTemplateUrl(true, 60)} download>
+            <a className="btn-secondary text-center" href={api.csvTemplateUrl(true, 60)} download="unseen_labeled_60.csv">
               {t('csv.tplLabeled')}
             </a>
           </div>
@@ -334,7 +334,7 @@ U-0002,-79.0,-74.8,5.62,-86.0,-68.0,-6.0`}
                   ))}
                 </dl>
 
-                <a className="btn-primary mt-4 w-full" href={api.downloadUrl(result.id)} download>
+                <a className="btn-primary mt-4 w-full" href={api.downloadUrl(result.id)} download={`classified_${result.filename}`}>
                   {t('csv.downloadBtn')}
                 </a>
               </>

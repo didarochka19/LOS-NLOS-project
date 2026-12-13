@@ -27,5 +27,8 @@ backend/data/user_samples.csv
 Thumbs.db
 ~$*.docx
 
+# Netlify CLI state
+.netlify/
+
 # Unused empty root file
 /telemetry.py

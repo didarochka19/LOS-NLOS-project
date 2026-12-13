@@ -187,9 +187,15 @@ export default function LiveTab({ telemetry, model, setModel, modelsInfo, notify
             <button type="button" className="btn-secondary" onClick={resetSession}>
               {t('live.reset')}
             </button>
-            <a className="btn-secondary" href={api.telemetryExportUrl} download>
-              {t('live.exportCsv')}
-            </a>
+            {api.isStatic ? (
+              <button type="button" className="btn-secondary" onClick={() => api.downloadTelemetry()}>
+                {t('live.exportCsv')}
+              </button>
+            ) : (
+              <a className="btn-secondary" href={api.telemetryExportUrl} download>
+                {t('live.exportCsv')}
+              </a>
+            )}
           </>
         }
       />

@@ -1,9 +1,17 @@
-// Тонкий клиент к API бэкенда (через прокси Vite: /api → http://127.0.0.1:8000)
+// Клиент к API бэкенда (локально: прокси Vite /api → http://127.0.0.1:8000;
+// при заданном VITE_API_URL → внешний FastAPI; на статическом Netlify без бэкенда → встроенный ML-движок).
+import { staticApi } from './staticEngine.js';
+
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const IS_LOCALHOST =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+const USE_STATIC = !API_BASE && !IS_LOCALHOST;
 
 async function request(path, options = {}) {
   let res;
   try {
-    res = await fetch(path, options);
+    res = await fetch(`${API_BASE}${path}`, options);
   } catch {
     throw new Error('Бэкенд недоступен. Запустите сервер: uvicorn app.main:app --port 8000');
   }
@@ -27,13 +35,14 @@ const post = (path, body) =>
     body: JSON.stringify(body ?? {}),
   });
 
-export const api = {
+const httpApi = {
+  isStatic: false,
   telemetry: () => request('/api/telemetry'),
   setMode: (mode) => post('/api/mode', { mode }),
   setPaused: (paused) => post('/api/telemetry/pause', { paused }),
   resetTelemetry: () => post('/api/telemetry/reset'),
   probeWifi: (switchToReal = true) => post('/api/wifi/probe', { switch_to_real: switchToReal }),
-  telemetryExportUrl: '/api/telemetry/export',
+  telemetryExportUrl: `${API_BASE}/api/telemetry/export`,
   setScenario: (scenario) => post('/api/sim/scenario', { scenario }),
   saveWindow: (label) => post('/api/dataset/save', { label }),
 
@@ -65,9 +74,9 @@ export const api = {
     fd.append('model', model);
     return request('/api/predict/csv', { method: 'POST', body: fd });
   },
-  downloadUrl: (id) => `/api/predict/csv/${id}/download`,
-  sampleCsvUrl: '/api/sample-csv',
-  csvTemplateUrl: (labeled = false, n = 60) => `/api/csv/template?labeled=${labeled}&n=${n}`,
+  downloadUrl: (id) => `${API_BASE}/api/predict/csv/${id}/download`,
+  sampleCsvUrl: `${API_BASE}/api/sample-csv`,
+  csvTemplateUrl: (labeled = false, n = 60) => `${API_BASE}/api/csv/template?labeled=${labeled}&n=${n}`,
 
   // Внесение своего вклада в датасет
   contributions: (limit = 100) => request(`/api/contributions?limit=${limit}`),
@@ -83,6 +92,8 @@ export const api = {
   deleteContribution: (id) => request(`/api/contributions/${id}`, { method: 'DELETE' }),
   clearContributions: () => request('/api/contributions', { method: 'DELETE' }),
 };
+
+export const api = USE_STATIC ? staticApi : httpApi;
 
 export const COLORS = {
   canvas: '#0B0F17',
