@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+backend/.venv/
+
+# Node / Vite
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# Generated ML binaries & local session samples (auto-created on startup)
+backend/data/*.joblib
+backend/data/user_samples.csv
+
+# Environment & logs
+.env
+.env.local
+*.log
+
+# OS / Office temp files
+.DS_Store
+Thumbs.db
+~$*.docx
+
+# Unused empty root file
+/telemetry.py

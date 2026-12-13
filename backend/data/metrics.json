@@ -1,0 +1,2613 @@
+{
+ "models": {
+  "svm": {
+   "accuracy": 0.916,
+   "precision": 0.9239130434782609,
+   "recall": 0.9066666666666666,
+   "f1": 0.9152086137281292,
+   "roc_auc": 0.9614577777777777,
+   "confusion": [
+    [
+     347,
+     28
+    ],
+    [
+     35,
+     340
+    ]
+   ],
+   "infer_us": 33.23,
+   "train_ms": 237.9,
+   "cv_mean": 0.9166666666666666,
+   "cv_std": 0.011450376024878474,
+   "name": "SVM (RBF)",
+   "params": {
+    "C": 3.0,
+    "kernel": "rbf",
+    "gamma": "scale",
+    "degree": 3
+   }
+  },
+  "rf": {
+   "accuracy": 0.908,
+   "precision": 0.9226519337016574,
+   "recall": 0.8906666666666667,
+   "f1": 0.9063772048846676,
+   "roc_auc": 0.9608960000000002,
+   "confusion": [
+    [
+     347,
+     28
+    ],
+    [
+     41,
+     334
+    ]
+   ],
+   "infer_us": 61.79,
+   "train_ms": 302.9,
+   "cv_mean": 0.915,
+   "cv_std": 0.012247448713915908,
+   "feature_importance": [
+    {
+     "feature": "rssi_std",
+     "label": "Ст. отклонение RSSI",
+     "importance": 0.34827243424848586
+    },
+    {
+     "feature": "rssi_min",
+     "label": "Минимум RSSI",
+     "importance": 0.2903497834309482
+    },
+    {
+     "feature": "rssi_mean",
+     "label": "Среднее RSSI в окне",
+     "importance": 0.14581800340028248
+    },
+    {
+     "feature": "rssi_curr",
+     "label": "Текущий RSSI",
+     "importance": 0.11317781690839882
+    },
+    {
+     "feature": "rssi_max",
+     "label": "Максимум RSSI",
+     "importance": 0.06867442958428718
+    },
+    {
+     "feature": "rssi_diff",
+     "label": "Изменение RSSI (Δ)",
+     "importance": 0.03370753242759744
+    }
+   ],
+   "name": "Random Forest",
+   "params": {
+    "n_estimators": 200,
+    "max_depth": null,
+    "min_samples_split": 2,
+    "min_samples_leaf": 2
+   }
+  }
+ },
+ "scatter": [
+  {
+   "rssi_mean": -71.2,
+   "rssi_std": 3.28,
+   "label": 1
+  },
+  {
+   "rssi_mean": -69.2,
+   "rssi_std": 6.24,
+   "label": 1
+  },
+  {
+   "rssi_mean": -31.7,
+   "rssi_std": 2.15,
+   "label": 0
+  },
+  {
+   "rssi_mean": -56.2,
+   "rssi_std": 7.25,
+   "label": 1
+  },
+  {
+   "rssi_mean": -45.5,
+   "rssi_std": 1.2,
+   "label": 0
+  },
+  {
+   "rssi_mean": -53.5,
+   "rssi_std": 0.81,
+   "label": 0
+  },
+  {
+   "rssi_mean": -59.4,
+   "rssi_std": 6.2,
+   "label": 1
+  },
+  {
+   "rssi_mean": -62.0,
+   "rssi_std": 7.68,
+   "label": 1
+  },
+  {
+   "rssi_mean": -52.6,
+   "rssi_std": 1.02,
+   "label": 0
+  },
+  {
+   "rssi_mean": -81.5,
+   "rssi_std": 6.96,
+   "label": 1
+  },
+  {
+   "rssi_mean": -51.1,
+   "rssi_std": 1.22,
+   "label": 0
+  },
+  {
+   "rssi_mean": -69.8,
+   "rssi_std": 4.42,
+   "label": 1
+  },
+  {
+   "rssi_mean": -58.5,
+   "rssi_std": 3.61,
+   "label": 1
+  },
+  {
+   "rssi_mean": -48.6,
+   "rssi_std": 2.01,
+   "label": 0
+  },
+  {
+   "rssi_mean": -57.3,
+   "rssi_std": 2.41,
+   "label": 0
+  },
+  {
+   "rssi_mean": -51.3,
+   "rssi_std": 2.53,
+   "label": 1
+  },
+  {
+   "rssi_mean": -41.1,
+   "rssi_std": 1.51,
+   "label": 0
+  },
+  {
+   "rssi_mean": -60.2,
+   "rssi_std": 3.71,
+   "label": 1
+  },
+  {
+   "rssi_mean": -59.3,
+   "rssi_std": 1.27,
+   "label": 0
+  },
+  {
+   "rssi_mean": -81.7,
+   "rssi_std": 1.79,
+   "label": 1
+  },
+  {
+   "rssi_mean": -53.8,
+   "rssi_std": 4.69,
+   "label": 1
+  },
+  {
+   "rssi_mean": -85.4,
+   "rssi_std": 3.9,
+   "label": 1
+  },
+  {
+   "rssi_mean": -48.5,
+   "rssi_std": 1.86,
+   "label": 0
+  },
+  {
+   "rssi_mean": -48.1,
+   "rssi_std": 0.94,
+   "label": 0
+  },
+  {
+   "rssi_mean": -54.8,
+   "rssi_std": 0.87,
+   "label": 0
+  },
+  {
+   "rssi_mean": -81.8,
+   "rssi_std": 4.58,
+   "label": 1
+  },
+  {
+   "rssi_mean": -27.0,
+   "rssi_std": 2.1,
+   "label": 0
+  },
+  {
+   "rssi_mean": -46.4,
+   "rssi_std": 1.74,
+   "label": 0
+  },
+  {
+   "rssi_mean": -88.6,
+   "rssi_std": 5.48,
+   "label": 1
+  },
+  {
+   "rssi_mean": -78.5,
+   "rssi_std": 6.33,
+   "label": 1
+  },
+  {
+   "rssi_mean": -89.5,
+   "rssi_std": 5.75,
+   "label": 1
+  },
+  {
+   "rssi_mean": -57.6,
+   "rssi_std": 2.73,
+   "label": 0
+  },
+  {
+   "rssi_mean": -65.9,
+   "rssi_std": 3.59,
+   "label": 1
+  },
+  {
+   "rssi_mean": -37.3,
+   "rssi_std": 1.55,
+   "label": 0
+  },
+  {
+   "rssi_mean": -72.6,
+   "rssi_std": 2.5,
+   "label": 1
+  },
+  {
+   "rssi_mean": -56.9,
+   "rssi_std": 2.84,
+   "label": 0
+  },
+  {
+   "rssi_mean": -75.8,
+   "rssi_std": 5.98,
+   "label": 1
+  },
+  {
+   "rssi_mean": -46.2,
+   "rssi_std": 1.72,
+   "label": 0
+  },
+  {
+   "rssi_mean": -56.7,
+   "rssi_std": 2.33,
+   "label": 1
+  },
+  {
+   "rssi_mean": -80.6,
+   "rssi_std": 7.35,
+   "label": 1
+  },
+  {
+   "rssi_mean": -84.5,
+   "rssi_std": 4.82,
+   "label": 1
+  },
+  {
+   "rssi_mean": -85.0,
+   "rssi_std": 4.58,
+   "label": 1
+  },
+  {
+   "rssi_mean": -70.9,
+   "rssi_std": 1.37,
+   "label": 0
+  },
+  {
+   "rssi_mean": -70.1,
+   "rssi_std": 1.45,
+   "label": 0
+  },
+  {
+   "rssi_mean": -51.1,
+   "rssi_std": 2.55,
+   "label": 0
+  },
+  {
+   "rssi_mean": -31.4,
+   "rssi_std": 0.8,
+   "label": 0
+  },
+  {
+   "rssi_mean": -66.3,
+   "rssi_std": 3.61,
+   "label": 1
+  },
+  {
+   "rssi_mean": -52.0,
+   "rssi_std": 1.34,
+   "label": 0
+  },
+  {
+   "rssi_mean": -66.8,
+   "rssi_std": 4.33,
+   "label": 1
+  },
+  {
+   "rssi_mean": -65.8,
+   "rssi_std": 3.66,
+   "label": 1
+  },
+  {
+   "rssi_mean": -74.2,
+   "rssi_std": 4.38,
+   "label": 1
+  },
+  {
+   "rssi_mean": -61.7,
+   "rssi_std": 6.33,
+   "label": 1
+  },
+  {
+   "rssi_mean": -65.8,
+   "rssi_std": 2.82,
+   "label": 1
+  },
+  {
+   "rssi_mean": -72.9,
+   "rssi_std": 4.41,
+   "label": 1
+  },
+  {
+   "rssi_mean": -63.2,
+   "rssi_std": 6.62,
+   "label": 1
+  },
+  {
+   "rssi_mean": -45.7,
+   "rssi_std": 0.78,
+   "label": 0
+  },
+  {
+   "rssi_mean": -77.2,
+   "rssi_std": 6.0,
+   "label": 1
+  },
+  {
+   "rssi_mean": -85.5,
+   "rssi_std": 4.54,
+   "label": 1
+  },
+  {
+   "rssi_mean": -68.0,
+   "rssi_std": 2.57,
+   "label": 1
+  },
+  {
+   "rssi_mean": -69.3,
+   "rssi_std": 2.72,
+   "label": 0
+  },
+  {
+   "rssi_mean": -62.5,
+   "rssi_std": 3.88,
+   "label": 1
+  },
+  {
+   "rssi_mean": -60.0,
+   "rssi_std": 2.79,
+   "label": 0
+  },
+  {
+   "rssi_mean": -44.7,
+   "rssi_std": 1.0,
+   "label": 0
+  },
+  {
+   "rssi_mean": -63.2,
+   "rssi_std": 3.52,
+   "label": 1
+  },
+  {
+   "rssi_mean": -60.6,
+   "rssi_std": 3.41,
+   "label": 1
+  },
+  {
+   "rssi_mean": -47.9,
+   "rssi_std": 6.27,
+   "label": 1
+  },
+  {
+   "rssi_mean": -67.5,
+   "rssi_std": 6.77,
+   "label": 1
+  },
+  {
+   "rssi_mean": -47.3,
+   "rssi_std": 2.19,
+   "label": 0
+  },
+  {
+   "rssi_mean": -55.4,
+   "rssi_std": 1.2,
+   "label": 0
+  },
+  {
+   "rssi_mean": -72.4,
+   "rssi_std": 6.05,
+   "label": 1
+  },
+  {
+   "rssi_mean": -45.2,
+   "rssi_std": 1.6,
+   "label": 0
+  },
+  {
+   "rssi_mean": -62.7,
+   "rssi_std": 6.02,
+   "label": 1
+  },
+  {
+   "rssi_mean": -76.2,
+   "rssi_std": 4.79,
+   "label": 1
+  },
+  {
+   "rssi_mean": -65.3,
+   "rssi_std": 1.27,
+   "label": 0
+  },
+  {
+   "rssi_mean": -58.5,
+   "rssi_std": 1.43,
+   "label": 0
+  },
+  {
+   "rssi_mean": -46.3,
+   "rssi_std": 2.24,
+   "label": 0
+  },
+  {
+   "rssi_mean": -91.9,
+   "rssi_std": 4.95,
+   "label": 1
+  },
+  {
+   "rssi_mean": -43.5,
+   "rssi_std": 2.5,
+   "label": 0
+  },
+  {
+   "rssi_mean": -48.5,
+   "rssi_std": 1.43,
+   "label": 0
+  },
+  {
+   "rssi_mean": -43.2,
+   "rssi_std": 1.47,
+   "label": 0
+  },
+  {
+   "rssi_mean": -51.6,
+   "rssi_std": 2.24,
+   "label": 0
+  },
+  {
+   "rssi_mean": -72.8,
+   "rssi_std": 5.65,
+   "label": 1
+  },
+  {
+   "rssi_mean": -65.9,
+   "rssi_std": 1.3,
+   "label": 0
+  },
+  {
+   "rssi_mean": -53.7,
+   "rssi_std": 1.35,
+   "label": 0
+  },
+  {
+   "rssi_mean": -71.9,
+   "rssi_std": 6.7,
+   "label": 1
+  },
+  {
+   "rssi_mean": -73.6,
+   "rssi_std": 1.5,
+   "label": 0
+  },
+  {
+   "rssi_mean": -85.7,
+   "rssi_std": 5.18,
+   "label": 1
+  },
+  {
+   "rssi_mean": -62.5,
+   "rssi_std": 4.5,
+   "label": 1
+  },
+  {
+   "rssi_mean": -58.4,
+   "rssi_std": 1.85,
+   "label": 0
+  },
+  {
+   "rssi_mean": -66.5,
+   "rssi_std": 4.32,
+   "label": 1
+  },
+  {
+   "rssi_mean": -66.9,
+   "rssi_std": 3.62,
+   "label": 1
+  },
+  {
+   "rssi_mean": -55.2,
+   "rssi_std": 2.4,
+   "label": 0
+  },
+  {
+   "rssi_mean": -43.5,
+   "rssi_std": 1.91,
+   "label": 0
+  },
+  {
+   "rssi_mean": -60.0,
+   "rssi_std": 2.14,
+   "label": 0
+  },
+  {
+   "rssi_mean": -55.5,
+   "rssi_std": 1.86,
+   "label": 1
+  },
+  {
+   "rssi_mean": -55.5,
+   "rssi_std": 6.33,
+   "label": 1
+  },
+  {
+   "rssi_mean": -70.1,
+   "rssi_std": 3.39,
+   "label": 1
+  },
+  {
+   "rssi_mean": -43.9,
+   "rssi_std": 1.92,
+   "label": 0
+  },
+  {
+   "rssi_mean": -52.5,
+   "rssi_std": 0.81,
+   "label": 0
+  },
+  {
+   "rssi_mean": -40.4,
+   "rssi_std": 1.85,
+   "label": 0
+  },
+  {
+   "rssi_mean": -58.3,
+   "rssi_std": 1.9,
+   "label": 0
+  },
+  {
+   "rssi_mean": -47.7,
+   "rssi_std": 1.49,
+   "label": 1
+  },
+  {
+   "rssi_mean": -58.7,
+   "rssi_std": 8.16,
+   "label": 1
+  },
+  {
+   "rssi_mean": -75.1,
+   "rssi_std": 1.58,
+   "label": 1
+  },
+  {
+   "rssi_mean": -59.4,
+   "rssi_std": 6.51,
+   "label": 1
+  },
+  {
+   "rssi_mean": -57.5,
+   "rssi_std": 6.38,
+   "label": 1
+  },
+  {
+   "rssi_mean": -71.9,
+   "rssi_std": 10.44,
+   "label": 0
+  },
+  {
+   "rssi_mean": -53.4,
+   "rssi_std": 1.43,
+   "label": 0
+  },
+  {
+   "rssi_mean": -88.1,
+   "rssi_std": 5.72,
+   "label": 1
+  },
+  {
+   "rssi_mean": -54.5,
+   "rssi_std": 2.42,
+   "label": 1
+  },
+  {
+   "rssi_mean": -57.8,
+   "rssi_std": 0.75,
+   "label": 0
+  },
+  {
+   "rssi_mean": -67.9,
+   "rssi_std": 5.5,
+   "label": 1
+  },
+  {
+   "rssi_mean": -51.3,
+   "rssi_std": 2.49,
+   "label": 0
+  },
+  {
+   "rssi_mean": -83.6,
+   "rssi_std": 2.62,
+   "label": 1
+  },
+  {
+   "rssi_mean": -54.0,
+   "rssi_std": 3.07,
+   "label": 1
+  },
+  {
+   "rssi_mean": -52.2,
+   "rssi_std": 1.66,
+   "label": 0
+  },
+  {
+   "rssi_mean": -42.7,
+   "rssi_std": 2.41,
+   "label": 0
+  },
+  {
+   "rssi_mean": -86.7,
+   "rssi_std": 7.62,
+   "label": 1
+  },
+  {
+   "rssi_mean": -55.5,
+   "rssi_std": 8.0,
+   "label": 1
+  },
+  {
+   "rssi_mean": -57.3,
+   "rssi_std": 0.64,
+   "label": 0
+  },
+  {
+   "rssi_mean": -55.1,
+   "rssi_std": 3.14,
+   "label": 1
+  },
+  {
+   "rssi_mean": -77.6,
+   "rssi_std": 2.29,
+   "label": 1
+  },
+  {
+   "rssi_mean": -69.8,
+   "rssi_std": 5.47,
+   "label": 1
+  },
+  {
+   "rssi_mean": -50.3,
+   "rssi_std": 1.27,
+   "label": 0
+  },
+  {
+   "rssi_mean": -58.6,
+   "rssi_std": 1.36,
+   "label": 0
+  },
+  {
+   "rssi_mean": -54.6,
+   "rssi_std": 2.01,
+   "label": 1
+  },
+  {
+   "rssi_mean": -63.1,
+   "rssi_std": 2.43,
+   "label": 0
+  },
+  {
+   "rssi_mean": -56.5,
+   "rssi_std": 1.69,
+   "label": 0
+  },
+  {
+   "rssi_mean": -39.4,
+   "rssi_std": 1.8,
+   "label": 0
+  },
+  {
+   "rssi_mean": -64.2,
+   "rssi_std": 1.72,
+   "label": 0
+  },
+  {
+   "rssi_mean": -85.1,
+   "rssi_std": 6.52,
+   "label": 1
+  },
+  {
+   "rssi_mean": -70.8,
+   "rssi_std": 6.75,
+   "label": 1
+  },
+  {
+   "rssi_mean": -68.8,
+   "rssi_std": 7.43,
+   "label": 1
+  },
+  {
+   "rssi_mean": -66.8,
+   "rssi_std": 7.4,
+   "label": 1
+  },
+  {
+   "rssi_mean": -73.7,
+   "rssi_std": 3.16,
+   "label": 1
+  },
+  {
+   "rssi_mean": -78.5,
+   "rssi_std": 5.87,
+   "label": 1
+  },
+  {
+   "rssi_mean": -54.7,
+   "rssi_std": 1.0,
+   "label": 0
+  },
+  {
+   "rssi_mean": -54.7,
+   "rssi_std": 1.19,
+   "label": 0
+  },
+  {
+   "rssi_mean": -48.7,
+   "rssi_std": 1.68,
+   "label": 0
+  },
+  {
+   "rssi_mean": -68.6,
+   "rssi_std": 5.2,
+   "label": 1
+  },
+  {
+   "rssi_mean": -68.3,
+   "rssi_std": 1.35,
+   "label": 1
+  },
+  {
+   "rssi_mean": -71.4,
+   "rssi_std": 3.47,
+   "label": 1
+  },
+  {
+   "rssi_mean": -65.0,
+   "rssi_std": 2.79,
+   "label": 0
+  },
+  {
+   "rssi_mean": -60.2,
+   "rssi_std": 1.08,
+   "label": 0
+  },
+  {
+   "rssi_mean": -75.4,
+   "rssi_std": 7.5,
+   "label": 1
+  },
+  {
+   "rssi_mean": -48.2,
+   "rssi_std": 0.75,
+   "label": 1
+  },
+  {
+   "rssi_mean": -72.2,
+   "rssi_std": 2.68,
+   "label": 1
+  },
+  {
+   "rssi_mean": -44.1,
+   "rssi_std": 1.97,
+   "label": 0
+  },
+  {
+   "rssi_mean": -78.0,
+   "rssi_std": 5.23,
+   "label": 1
+  },
+  {
+   "rssi_mean": -85.2,
+   "rssi_std": 5.78,
+   "label": 1
+  },
+  {
+   "rssi_mean": -36.2,
+   "rssi_std": 0.87,
+   "label": 0
+  },
+  {
+   "rssi_mean": -64.2,
+   "rssi_std": 8.17,
+   "label": 1
+  },
+  {
+   "rssi_mean": -80.6,
+   "rssi_std": 8.11,
+   "label": 1
+  },
+  {
+   "rssi_mean": -48.9,
+   "rssi_std": 1.14,
+   "label": 0
+  },
+  {
+   "rssi_mean": -61.8,
+   "rssi_std": 1.89,
+   "label": 0
+  },
+  {
+   "rssi_mean": -76.3,
+   "rssi_std": 3.58,
+   "label": 1
+  },
+  {
+   "rssi_mean": -54.3,
+   "rssi_std": 0.78,
+   "label": 0
+  },
+  {
+   "rssi_mean": -66.5,
+   "rssi_std": 2.2,
+   "label": 0
+  },
+  {
+   "rssi_mean": -52.7,
+   "rssi_std": 2.15,
+   "label": 0
+  },
+  {
+   "rssi_mean": -74.9,
+   "rssi_std": 5.84,
+   "label": 1
+  },
+  {
+   "rssi_mean": -65.3,
+   "rssi_std": 8.66,
+   "label": 1
+  },
+  {
+   "rssi_mean": -65.2,
+   "rssi_std": 1.4,
+   "label": 0
+  },
+  {
+   "rssi_mean": -47.6,
+   "rssi_std": 1.36,
+   "label": 0
+  },
+  {
+   "rssi_mean": -69.4,
+   "rssi_std": 0.92,
+   "label": 0
+  },
+  {
+   "rssi_mean": -78.6,
+   "rssi_std": 7.0,
+   "label": 1
+  },
+  {
+   "rssi_mean": -75.0,
+   "rssi_std": 2.76,
+   "label": 1
+  },
+  {
+   "rssi_mean": -50.2,
+   "rssi_std": 0.4,
+   "label": 0
+  },
+  {
+   "rssi_mean": -80.1,
+   "rssi_std": 3.75,
+   "label": 1
+  },
+  {
+   "rssi_mean": -61.2,
+   "rssi_std": 0.98,
+   "label": 0
+  },
+  {
+   "rssi_mean": -51.2,
+   "rssi_std": 3.19,
+   "label": 1
+  },
+  {
+   "rssi_mean": -58.5,
+   "rssi_std": 2.84,
+   "label": 1
+  },
+  {
+   "rssi_mean": -76.6,
+   "rssi_std": 5.61,
+   "label": 1
+  },
+  {
+   "rssi_mean": -65.4,
+   "rssi_std": 2.42,
+   "label": 1
+  },
+  {
+   "rssi_mean": -42.2,
+   "rssi_std": 1.78,
+   "label": 0
+  },
+  {
+   "rssi_mean": -72.3,
+   "rssi_std": 7.27,
+   "label": 1
+  },
+  {
+   "rssi_mean": -65.5,
+   "rssi_std": 6.34,
+   "label": 1
+  },
+  {
+   "rssi_mean": -72.8,
+   "rssi_std": 4.83,
+   "label": 1
+  },
+  {
+   "rssi_mean": -35.5,
+   "rssi_std": 2.29,
+   "label": 0
+  },
+  {
+   "rssi_mean": -38.9,
+   "rssi_std": 2.17,
+   "label": 0
+  },
+  {
+   "rssi_mean": -39.6,
+   "rssi_std": 1.56,
+   "label": 0
+  },
+  {
+   "rssi_mean": -65.0,
+   "rssi_std": 2.45,
+   "label": 1
+  },
+  {
+   "rssi_mean": -64.3,
+   "rssi_std": 0.78,
+   "label": 0
+  },
+  {
+   "rssi_mean": -54.7,
+   "rssi_std": 1.62,
+   "label": 0
+  },
+  {
+   "rssi_mean": -67.2,
+   "rssi_std": 5.88,
+   "label": 1
+  },
+  {
+   "rssi_mean": -62.5,
+   "rssi_std": 8.94,
+   "label": 1
+  },
+  {
+   "rssi_mean": -64.1,
+   "rssi_std": 2.98,
+   "label": 1
+  },
+  {
+   "rssi_mean": -51.2,
+   "rssi_std": 0.6,
+   "label": 0
+  },
+  {
+   "rssi_mean": -44.8,
+   "rssi_std": 3.31,
+   "label": 0
+  },
+  {
+   "rssi_mean": -84.8,
+   "rssi_std": 6.31,
+   "label": 1
+  },
+  {
+   "rssi_mean": -58.5,
+   "rssi_std": 2.33,
+   "label": 0
+  },
+  {
+   "rssi_mean": -74.7,
+   "rssi_std": 3.74,
+   "label": 1
+  },
+  {
+   "rssi_mean": -58.8,
+   "rssi_std": 3.22,
+   "label": 0
+  },
+  {
+   "rssi_mean": -50.9,
+   "rssi_std": 0.94,
+   "label": 0
+  },
+  {
+   "rssi_mean": -73.8,
+   "rssi_std": 4.38,
+   "label": 1
+  },
+  {
+   "rssi_mean": -80.7,
+   "rssi_std": 4.29,
+   "label": 1
+  },
+  {
+   "rssi_mean": -57.2,
+   "rssi_std": 4.94,
+   "label": 1
+  },
+  {
+   "rssi_mean": -71.6,
+   "rssi_std": 7.81,
+   "label": 1
+  },
+  {
+   "rssi_mean": -56.1,
+   "rssi_std": 4.28,
+   "label": 1
+  },
+  {
+   "rssi_mean": -57.5,
+   "rssi_std": 1.2,
+   "label": 1
+  },
+  {
+   "rssi_mean": -50.2,
+   "rssi_std": 1.6,
+   "label": 0
+  },
+  {
+   "rssi_mean": -48.4,
+   "rssi_std": 2.46,
+   "label": 0
+  },
+  {
+   "rssi_mean": -52.1,
+   "rssi_std": 2.12,
+   "label": 0
+  },
+  {
+   "rssi_mean": -85.5,
+   "rssi_std": 4.01,
+   "label": 1
+  },
+  {
+   "rssi_mean": -70.6,
+   "rssi_std": 2.58,
+   "label": 1
+  },
+  {
+   "rssi_mean": -62.2,
+   "rssi_std": 2.44,
+   "label": 0
+  },
+  {
+   "rssi_mean": -54.0,
+   "rssi_std": 2.19,
+   "label": 0
+  },
+  {
+   "rssi_mean": -74.2,
+   "rssi_std": 3.71,
+   "label": 1
+  },
+  {
+   "rssi_mean": -51.4,
+   "rssi_std": 1.56,
+   "label": 1
+  },
+  {
+   "rssi_mean": -61.3,
+   "rssi_std": 1.1,
+   "label": 0
+  },
+  {
+   "rssi_mean": -47.7,
+   "rssi_std": 1.42,
+   "label": 0
+  },
+  {
+   "rssi_mean": -48.6,
+   "rssi_std": 1.36,
+   "label": 0
+  },
+  {
+   "rssi_mean": -71.9,
+   "rssi_std": 1.45,
+   "label": 0
+  },
+  {
+   "rssi_mean": -73.4,
+   "rssi_std": 1.2,
+   "label": 0
+  },
+  {
+   "rssi_mean": -61.1,
+   "rssi_std": 1.3,
+   "label": 0
+  },
+  {
+   "rssi_mean": -51.9,
+   "rssi_std": 1.04,
+   "label": 1
+  },
+  {
+   "rssi_mean": -89.2,
+   "rssi_std": 5.49,
+   "label": 1
+  },
+  {
+   "rssi_mean": -44.5,
+   "rssi_std": 2.73,
+   "label": 0
+  },
+  {
+   "rssi_mean": -49.3,
+   "rssi_std": 0.9,
+   "label": 0
+  },
+  {
+   "rssi_mean": -64.3,
+   "rssi_std": 1.9,
+   "label": 1
+  },
+  {
+   "rssi_mean": -82.3,
+   "rssi_std": 3.49,
+   "label": 1
+  },
+  {
+   "rssi_mean": -63.8,
+   "rssi_std": 5.13,
+   "label": 1
+  },
+  {
+   "rssi_mean": -41.6,
+   "rssi_std": 1.8,
+   "label": 0
+  },
+  {
+   "rssi_mean": -50.9,
+   "rssi_std": 2.26,
+   "label": 0
+  },
+  {
+   "rssi_mean": -44.2,
+   "rssi_std": 1.54,
+   "label": 0
+  },
+  {
+   "rssi_mean": -62.5,
+   "rssi_std": 0.92,
+   "label": 0
+  },
+  {
+   "rssi_mean": -40.6,
+   "rssi_std": 2.37,
+   "label": 0
+  },
+  {
+   "rssi_mean": -54.4,
+   "rssi_std": 1.11,
+   "label": 0
+  },
+  {
+   "rssi_mean": -41.8,
+   "rssi_std": 1.89,
+   "label": 0
+  },
+  {
+   "rssi_mean": -52.3,
+   "rssi_std": 6.69,
+   "label": 1
+  },
+  {
+   "rssi_mean": -89.1,
+   "rssi_std": 6.8,
+   "label": 1
+  },
+  {
+   "rssi_mean": -37.3,
+   "rssi_std": 0.46,
+   "label": 0
+  },
+  {
+   "rssi_mean": -45.7,
+   "rssi_std": 3.03,
+   "label": 0
+  },
+  {
+   "rssi_mean": -62.1,
+   "rssi_std": 4.76,
+   "label": 1
+  },
+  {
+   "rssi_mean": -64.2,
+   "rssi_std": 1.72,
+   "label": 0
+  },
+  {
+   "rssi_mean": -64.4,
+   "rssi_std": 3.41,
+   "label": 1
+  },
+  {
+   "rssi_mean": -79.6,
+   "rssi_std": 6.31,
+   "label": 1
+  },
+  {
+   "rssi_mean": -52.6,
+   "rssi_std": 1.02,
+   "label": 0
+  },
+  {
+   "rssi_mean": -58.6,
+   "rssi_std": 6.65,
+   "label": 1
+  },
+  {
+   "rssi_mean": -64.2,
+   "rssi_std": 2.09,
+   "label": 0
+  },
+  {
+   "rssi_mean": -75.3,
+   "rssi_std": 5.12,
+   "label": 1
+  },
+  {
+   "rssi_mean": -50.9,
+   "rssi_std": 0.83,
+   "label": 0
+  },
+  {
+   "rssi_mean": -66.7,
+   "rssi_std": 4.78,
+   "label": 1
+  },
+  {
+   "rssi_mean": -61.8,
+   "rssi_std": 2.48,
+   "label": 0
+  },
+  {
+   "rssi_mean": -36.6,
+   "rssi_std": 0.8,
+   "label": 0
+  },
+  {
+   "rssi_mean": -79.6,
+   "rssi_std": 4.5,
+   "label": 1
+  },
+  {
+   "rssi_mean": -62.4,
+   "rssi_std": 2.01,
+   "label": 0
+  },
+  {
+   "rssi_mean": -52.2,
+   "rssi_std": 1.66,
+   "label": 0
+  },
+  {
+   "rssi_mean": -41.1,
+   "rssi_std": 2.51,
+   "label": 0
+  },
+  {
+   "rssi_mean": -89.1,
+   "rssi_std": 6.56,
+   "label": 1
+  },
+  {
+   "rssi_mean": -50.8,
+   "rssi_std": 0.75,
+   "label": 0
+  },
+  {
+   "rssi_mean": -44.8,
+   "rssi_std": 0.6,
+   "label": 0
+  },
+  {
+   "rssi_mean": -53.3,
+   "rssi_std": 1.73,
+   "label": 0
+  },
+  {
+   "rssi_mean": -68.4,
+   "rssi_std": 5.77,
+   "label": 1
+  },
+  {
+   "rssi_mean": -35.8,
+   "rssi_std": 1.54,
+   "label": 0
+  },
+  {
+   "rssi_mean": -59.0,
+   "rssi_std": 1.26,
+   "label": 0
+  },
+  {
+   "rssi_mean": -50.6,
+   "rssi_std": 2.06,
+   "label": 0
+  },
+  {
+   "rssi_mean": -43.8,
+   "rssi_std": 0.87,
+   "label": 0
+  },
+  {
+   "rssi_mean": -76.9,
+   "rssi_std": 3.81,
+   "label": 1
+  },
+  {
+   "rssi_mean": -72.1,
+   "rssi_std": 8.31,
+   "label": 1
+  },
+  {
+   "rssi_mean": -52.2,
+   "rssi_std": 0.98,
+   "label": 0
+  },
+  {
+   "rssi_mean": -79.4,
+   "rssi_std": 4.76,
+   "label": 1
+  },
+  {
+   "rssi_mean": -57.6,
+   "rssi_std": 2.5,
+   "label": 0
+  },
+  {
+   "rssi_mean": -55.7,
+   "rssi_std": 4.1,
+   "label": 0
+  },
+  {
+   "rssi_mean": -51.4,
+   "rssi_std": 0.66,
+   "label": 0
+  },
+  {
+   "rssi_mean": -48.1,
+   "rssi_std": 4.06,
+   "label": 1
+  },
+  {
+   "rssi_mean": -56.7,
+   "rssi_std": 4.22,
+   "label": 1
+  },
+  {
+   "rssi_mean": -75.1,
+   "rssi_std": 6.8,
+   "label": 1
+  },
+  {
+   "rssi_mean": -69.2,
+   "rssi_std": 4.38,
+   "label": 1
+  },
+  {
+   "rssi_mean": -73.0,
+   "rssi_std": 0.77,
+   "label": 1
+  },
+  {
+   "rssi_mean": -44.1,
+   "rssi_std": 1.37,
+   "label": 0
+  },
+  {
+   "rssi_mean": -65.7,
+   "rssi_std": 5.85,
+   "label": 1
+  },
+  {
+   "rssi_mean": -49.1,
+   "rssi_std": 1.04,
+   "label": 0
+  },
+  {
+   "rssi_mean": -64.0,
+   "rssi_std": 2.0,
+   "label": 0
+  },
+  {
+   "rssi_mean": -58.3,
+   "rssi_std": 6.81,
+   "label": 1
+  },
+  {
+   "rssi_mean": -79.2,
+   "rssi_std": 8.66,
+   "label": 1
+  },
+  {
+   "rssi_mean": -68.7,
+   "rssi_std": 1.95,
+   "label": 1
+  },
+  {
+   "rssi_mean": -65.7,
+   "rssi_std": 2.76,
+   "label": 0
+  },
+  {
+   "rssi_mean": -84.2,
+   "rssi_std": 3.22,
+   "label": 1
+  },
+  {
+   "rssi_mean": -53.2,
+   "rssi_std": 1.6,
+   "label": 0
+  },
+  {
+   "rssi_mean": -61.1,
+   "rssi_std": 2.98,
+   "label": 0
+  },
+  {
+   "rssi_mean": -64.8,
+   "rssi_std": 3.63,
+   "label": 0
+  },
+  {
+   "rssi_mean": -71.9,
+   "rssi_std": 3.42,
+   "label": 1
+  },
+  {
+   "rssi_mean": -42.6,
+   "rssi_std": 1.96,
+   "label": 0
+  },
+  {
+   "rssi_mean": -49.4,
+   "rssi_std": 0.92,
+   "label": 0
+  },
+  {
+   "rssi_mean": -69.5,
+   "rssi_std": 8.38,
+   "label": 1
+  },
+  {
+   "rssi_mean": -82.8,
+   "rssi_std": 6.34,
+   "label": 1
+  },
+  {
+   "rssi_mean": -60.8,
+   "rssi_std": 6.85,
+   "label": 1
+  },
+  {
+   "rssi_mean": -54.5,
+   "rssi_std": 4.61,
+   "label": 0
+  },
+  {
+   "rssi_mean": -81.4,
+   "rssi_std": 7.28,
+   "label": 1
+  },
+  {
+   "rssi_mean": -63.3,
+   "rssi_std": 1.55,
+   "label": 0
+  },
+  {
+   "rssi_mean": -28.3,
+   "rssi_std": 1.0,
+   "label": 0
+  },
+  {
+   "rssi_mean": -50.7,
+   "rssi_std": 1.27,
+   "label": 0
+  },
+  {
+   "rssi_mean": -57.4,
+   "rssi_std": 2.2,
+   "label": 1
+  },
+  {
+   "rssi_mean": -69.7,
+   "rssi_std": 4.54,
+   "label": 1
+  },
+  {
+   "rssi_mean": -74.3,
+   "rssi_std": 2.45,
+   "label": 1
+  },
+  {
+   "rssi_mean": -83.6,
+   "rssi_std": 6.77,
+   "label": 1
+  },
+  {
+   "rssi_mean": -57.3,
+   "rssi_std": 2.41,
+   "label": 0
+  },
+  {
+   "rssi_mean": -36.1,
+   "rssi_std": 0.54,
+   "label": 0
+  },
+  {
+   "rssi_mean": -42.9,
+   "rssi_std": 1.7,
+   "label": 0
+  },
+  {
+   "rssi_mean": -55.2,
+   "rssi_std": 0.6,
+   "label": 0
+  },
+  {
+   "rssi_mean": -70.4,
+   "rssi_std": 5.31,
+   "label": 1
+  },
+  {
+   "rssi_mean": -55.6,
+   "rssi_std": 1.2,
+   "label": 0
+  },
+  {
+   "rssi_mean": -50.1,
+   "rssi_std": 0.94,
+   "label": 0
+  },
+  {
+   "rssi_mean": -43.1,
+   "rssi_std": 2.47,
+   "label": 0
+  },
+  {
+   "rssi_mean": -85.0,
+   "rssi_std": 2.32,
+   "label": 1
+  },
+  {
+   "rssi_mean": -54.0,
+   "rssi_std": 2.76,
+   "label": 0
+  },
+  {
+   "rssi_mean": -66.1,
+   "rssi_std": 2.62,
+   "label": 1
+  },
+  {
+   "rssi_mean": -78.9,
+   "rssi_std": 4.46,
+   "label": 0
+  },
+  {
+   "rssi_mean": -43.9,
+   "rssi_std": 1.81,
+   "label": 0
+  },
+  {
+   "rssi_mean": -48.1,
+   "rssi_std": 1.14,
+   "label": 0
+  },
+  {
+   "rssi_mean": -49.5,
+   "rssi_std": 1.8,
+   "label": 0
+  },
+  {
+   "rssi_mean": -75.4,
+   "rssi_std": 5.89,
+   "label": 1
+  },
+  {
+   "rssi_mean": -52.9,
+   "rssi_std": 1.14,
+   "label": 0
+  },
+  {
+   "rssi_mean": -70.2,
+   "rssi_std": 3.37,
+   "label": 1
+  },
+  {
+   "rssi_mean": -58.4,
+   "rssi_std": 1.96,
+   "label": 0
+  },
+  {
+   "rssi_mean": -55.3,
+   "rssi_std": 2.37,
+   "label": 0
+  },
+  {
+   "rssi_mean": -85.1,
+   "rssi_std": 2.12,
+   "label": 1
+  },
+  {
+   "rssi_mean": -83.4,
+   "rssi_std": 4.59,
+   "label": 1
+  },
+  {
+   "rssi_mean": -72.1,
+   "rssi_std": 6.56,
+   "label": 1
+  },
+  {
+   "rssi_mean": -49.6,
+   "rssi_std": 0.8,
+   "label": 0
+  },
+  {
+   "rssi_mean": -50.0,
+   "rssi_std": 3.9,
+   "label": 1
+  },
+  {
+   "rssi_mean": -52.0,
+   "rssi_std": 1.9,
+   "label": 0
+  },
+  {
+   "rssi_mean": -80.1,
+   "rssi_std": 6.16,
+   "label": 1
+  },
+  {
+   "rssi_mean": -54.0,
+   "rssi_std": 0.89,
+   "label": 0
+  },
+  {
+   "rssi_mean": -52.6,
+   "rssi_std": 2.11,
+   "label": 1
+  },
+  {
+   "rssi_mean": -48.0,
+   "rssi_std": 0.77,
+   "label": 0
+  },
+  {
+   "rssi_mean": -64.8,
+   "rssi_std": 3.12,
+   "label": 1
+  },
+  {
+   "rssi_mean": -64.8,
+   "rssi_std": 2.68,
+   "label": 1
+  },
+  {
+   "rssi_mean": -72.5,
+   "rssi_std": 1.28,
+   "label": 0
+  },
+  {
+   "rssi_mean": -70.4,
+   "rssi_std": 7.24,
+   "label": 1
+  },
+  {
+   "rssi_mean": -79.3,
+   "rssi_std": 5.18,
+   "label": 1
+  },
+  {
+   "rssi_mean": -59.4,
+   "rssi_std": 5.52,
+   "label": 1
+  },
+  {
+   "rssi_mean": -60.0,
+   "rssi_std": 2.57,
+   "label": 0
+  },
+  {
+   "rssi_mean": -44.6,
+   "rssi_std": 2.01,
+   "label": 0
+  },
+  {
+   "rssi_mean": -63.4,
+   "rssi_std": 4.03,
+   "label": 1
+  },
+  {
+   "rssi_mean": -59.2,
+   "rssi_std": 2.14,
+   "label": 0
+  },
+  {
+   "rssi_mean": -70.6,
+   "rssi_std": 1.8,
+   "label": 1
+  },
+  {
+   "rssi_mean": -61.4,
+   "rssi_std": 6.39,
+   "label": 1
+  },
+  {
+   "rssi_mean": -33.9,
+   "rssi_std": 1.22,
+   "label": 0
+  },
+  {
+   "rssi_mean": -49.3,
+   "rssi_std": 0.78,
+   "label": 0
+  },
+  {
+   "rssi_mean": -54.6,
+   "rssi_std": 1.8,
+   "label": 0
+  },
+  {
+   "rssi_mean": -64.0,
+   "rssi_std": 5.64,
+   "label": 1
+  },
+  {
+   "rssi_mean": -68.2,
+   "rssi_std": 2.32,
+   "label": 1
+  },
+  {
+   "rssi_mean": -68.4,
+   "rssi_std": 7.72,
+   "label": 1
+  },
+  {
+   "rssi_mean": -53.8,
+   "rssi_std": 3.68,
+   "label": 0
+  },
+  {
+   "rssi_mean": -90.9,
+   "rssi_std": 8.38,
+   "label": 1
+  },
+  {
+   "rssi_mean": -46.2,
+   "rssi_std": 2.14,
+   "label": 0
+  },
+  {
+   "rssi_mean": -74.8,
+   "rssi_std": 1.33,
+   "label": 1
+  },
+  {
+   "rssi_mean": -44.3,
+   "rssi_std": 3.03,
+   "label": 0
+  },
+  {
+   "rssi_mean": -52.3,
+   "rssi_std": 1.95,
+   "label": 0
+  },
+  {
+   "rssi_mean": -47.1,
+   "rssi_std": 1.3,
+   "label": 0
+  },
+  {
+   "rssi_mean": -60.0,
+   "rssi_std": 3.66,
+   "label": 1
+  },
+  {
+   "rssi_mean": -66.2,
+   "rssi_std": 5.23,
+   "label": 1
+  },
+  {
+   "rssi_mean": -39.7,
+   "rssi_std": 1.85,
+   "label": 0
+  },
+  {
+   "rssi_mean": -72.6,
+   "rssi_std": 6.1,
+   "label": 1
+  },
+  {
+   "rssi_mean": -68.0,
+   "rssi_std": 5.23,
+   "label": 1
+  },
+  {
+   "rssi_mean": -50.2,
+   "rssi_std": 1.08,
+   "label": 0
+  },
+  {
+   "rssi_mean": -45.8,
+   "rssi_std": 2.04,
+   "label": 0
+  },
+  {
+   "rssi_mean": -41.2,
+   "rssi_std": 3.57,
+   "label": 0
+  },
+  {
+   "rssi_mean": -57.6,
+   "rssi_std": 0.66,
+   "label": 0
+  },
+  {
+   "rssi_mean": -61.7,
+   "rssi_std": 2.61,
+   "label": 1
+  },
+  {
+   "rssi_mean": -50.4,
+   "rssi_std": 2.33,
+   "label": 0
+  },
+  {
+   "rssi_mean": -68.7,
+   "rssi_std": 7.48,
+   "label": 1
+  },
+  {
+   "rssi_mean": -72.0,
+   "rssi_std": 7.48,
+   "label": 1
+  },
+  {
+   "rssi_mean": -48.9,
+   "rssi_std": 1.45,
+   "label": 0
+  },
+  {
+   "rssi_mean": -78.4,
+   "rssi_std": 2.58,
+   "label": 1
+  },
+  {
+   "rssi_mean": -53.2,
+   "rssi_std": 0.75,
+   "label": 0
+  },
+  {
+   "rssi_mean": -77.6,
+   "rssi_std": 3.77,
+   "label": 1
+  },
+  {
+   "rssi_mean": -69.9,
+   "rssi_std": 2.81,
+   "label": 1
+  },
+  {
+   "rssi_mean": -67.1,
+   "rssi_std": 6.58,
+   "label": 1
+  },
+  {
+   "rssi_mean": -64.3,
+   "rssi_std": 2.0,
+   "label": 1
+  },
+  {
+   "rssi_mean": -50.5,
+   "rssi_std": 1.02,
+   "label": 0
+  },
+  {
+   "rssi_mean": -63.7,
+   "rssi_std": 2.76,
+   "label": 0
+  },
+  {
+   "rssi_mean": -63.8,
+   "rssi_std": 5.04,
+   "label": 1
+  },
+  {
+   "rssi_mean": -65.8,
+   "rssi_std": 4.73,
+   "label": 1
+  },
+  {
+   "rssi_mean": -70.3,
+   "rssi_std": 1.85,
+   "label": 0
+  },
+  {
+   "rssi_mean": -49.0,
+   "rssi_std": 1.55,
+   "label": 0
+  },
+  {
+   "rssi_mean": -56.4,
+   "rssi_std": 1.43,
+   "label": 0
+  },
+  {
+   "rssi_mean": -60.1,
+   "rssi_std": 2.66,
+   "label": 0
+  },
+  {
+   "rssi_mean": -77.6,
+   "rssi_std": 3.53,
+   "label": 1
+  },
+  {
+   "rssi_mean": -49.6,
+   "rssi_std": 0.92,
+   "label": 0
+  },
+  {
+   "rssi_mean": -59.8,
+   "rssi_std": 1.08,
+   "label": 0
+  },
+  {
+   "rssi_mean": -75.4,
+   "rssi_std": 6.34,
+   "label": 1
+  },
+  {
+   "rssi_mean": -67.2,
+   "rssi_std": 8.18,
+   "label": 1
+  },
+  {
+   "rssi_mean": -32.1,
+   "rssi_std": 2.3,
+   "label": 0
+  },
+  {
+   "rssi_mean": -80.5,
+   "rssi_std": 3.01,
+   "label": 1
+  },
+  {
+   "rssi_mean": -64.5,
+   "rssi_std": 1.69,
+   "label": 0
+  },
+  {
+   "rssi_mean": -54.8,
+   "rssi_std": 2.52,
+   "label": 0
+  },
+  {
+   "rssi_mean": -73.6,
+   "rssi_std": 7.72,
+   "label": 1
+  },
+  {
+   "rssi_mean": -75.8,
+   "rssi_std": 4.07,
+   "label": 1
+  },
+  {
+   "rssi_mean": -64.9,
+   "rssi_std": 6.73,
+   "label": 1
+  },
+  {
+   "rssi_mean": -77.2,
+   "rssi_std": 7.48,
+   "label": 1
+  },
+  {
+   "rssi_mean": -53.1,
+   "rssi_std": 3.83,
+   "label": 0
+  },
+  {
+   "rssi_mean": -72.1,
+   "rssi_std": 5.58,
+   "label": 1
+  },
+  {
+   "rssi_mean": -81.8,
+   "rssi_std": 5.55,
+   "label": 1
+  },
+  {
+   "rssi_mean": -50.6,
+   "rssi_std": 1.62,
+   "label": 0
+  },
+  {
+   "rssi_mean": -70.6,
+   "rssi_std": 4.5,
+   "label": 1
+  },
+  {
+   "rssi_mean": -67.5,
+   "rssi_std": 1.96,
+   "label": 0
+  },
+  {
+   "rssi_mean": -46.0,
+   "rssi_std": 1.0,
+   "label": 0
+  },
+  {
+   "rssi_mean": -63.5,
+   "rssi_std": 5.89,
+   "label": 1
+  },
+  {
+   "rssi_mean": -47.3,
+   "rssi_std": 2.41,
+   "label": 0
+  },
+  {
+   "rssi_mean": -56.9,
+   "rssi_std": 1.45,
+   "label": 0
+  },
+  {
+   "rssi_mean": -69.9,
+   "rssi_std": 5.8,
+   "label": 1
+  },
+  {
+   "rssi_mean": -82.8,
+   "rssi_std": 1.25,
+   "label": 1
+  },
+  {
+   "rssi_mean": -67.1,
+   "rssi_std": 6.46,
+   "label": 1
+  },
+  {
+   "rssi_mean": -56.0,
+   "rssi_std": 0.63,
+   "label": 0
+  },
+  {
+   "rssi_mean": -36.9,
+   "rssi_std": 1.14,
+   "label": 0
+  },
+  {
+   "rssi_mean": -55.8,
+   "rssi_std": 2.44,
+   "label": 1
+  },
+  {
+   "rssi_mean": -61.9,
+   "rssi_std": 5.73,
+   "label": 1
+  },
+  {
+   "rssi_mean": -81.8,
+   "rssi_std": 1.6,
+   "label": 1
+  },
+  {
+   "rssi_mean": -80.8,
+   "rssi_std": 6.46,
+   "label": 1
+  },
+  {
+   "rssi_mean": -46.6,
+   "rssi_std": 2.11,
+   "label": 0
+  },
+  {
+   "rssi_mean": -56.1,
+   "rssi_std": 1.92,
+   "label": 0
+  },
+  {
+   "rssi_mean": -54.9,
+   "rssi_std": 5.19,
+   "label": 1
+  },
+  {
+   "rssi_mean": -42.5,
+   "rssi_std": 1.28,
+   "label": 0
+  },
+  {
+   "rssi_mean": -71.1,
+   "rssi_std": 7.19,
+   "label": 1
+  },
+  {
+   "rssi_mean": -57.9,
+   "rssi_std": 1.14,
+   "label": 0
+  },
+  {
+   "rssi_mean": -79.1,
+   "rssi_std": 3.94,
+   "label": 1
+  },
+  {
+   "rssi_mean": -61.8,
+   "rssi_std": 1.94,
+   "label": 0
+  },
+  {
+   "rssi_mean": -78.5,
+   "rssi_std": 2.87,
+   "label": 1
+  },
+  {
+   "rssi_mean": -51.4,
+   "rssi_std": 4.15,
+   "label": 1
+  },
+  {
+   "rssi_mean": -51.9,
+   "rssi_std": 1.51,
+   "label": 0
+  },
+  {
+   "rssi_mean": -62.7,
+   "rssi_std": 4.96,
+   "label": 1
+  },
+  {
+   "rssi_mean": -55.9,
+   "rssi_std": 1.64,
+   "label": 0
+  },
+  {
+   "rssi_mean": -70.9,
+   "rssi_std": 4.55,
+   "label": 1
+  },
+  {
+   "rssi_mean": -62.9,
+   "rssi_std": 6.32,
+   "label": 1
+  },
+  {
+   "rssi_mean": -60.1,
+   "rssi_std": 3.48,
+   "label": 0
+  },
+  {
+   "rssi_mean": -49.7,
+   "rssi_std": 1.1,
+   "label": 0
+  },
+  {
+   "rssi_mean": -50.2,
+   "rssi_std": 2.79,
+   "label": 0
+  },
+  {
+   "rssi_mean": -58.9,
+   "rssi_std": 1.14,
+   "label": 0
+  },
+  {
+   "rssi_mean": -62.3,
+   "rssi_std": 2.79,
+   "label": 0
+  },
+  {
+   "rssi_mean": -61.9,
+   "rssi_std": 5.92,
+   "label": 1
+  },
+  {
+   "rssi_mean": -72.9,
+   "rssi_std": 2.59,
+   "label": 1
+  },
+  {
+   "rssi_mean": -47.1,
+   "rssi_std": 1.3,
+   "label": 0
+  },
+  {
+   "rssi_mean": -50.8,
+   "rssi_std": 1.99,
+   "label": 0
+  },
+  {
+   "rssi_mean": -54.0,
+   "rssi_std": 1.48,
+   "label": 0
+  },
+  {
+   "rssi_mean": -63.7,
+   "rssi_std": 2.57,
+   "label": 0
+  },
+  {
+   "rssi_mean": -40.3,
+   "rssi_std": 0.64,
+   "label": 0
+  },
+  {
+   "rssi_mean": -59.7,
+   "rssi_std": 4.03,
+   "label": 1
+  },
+  {
+   "rssi_mean": -70.4,
+   "rssi_std": 5.26,
+   "label": 1
+  },
+  {
+   "rssi_mean": -64.3,
+   "rssi_std": 2.79,
+   "label": 0
+  },
+  {
+   "rssi_mean": -65.6,
+   "rssi_std": 2.11,
+   "label": 0
+  },
+  {
+   "rssi_mean": -56.1,
+   "rssi_std": 1.92,
+   "label": 0
+  },
+  {
+   "rssi_mean": -64.4,
+   "rssi_std": 5.39,
+   "label": 1
+  },
+  {
+   "rssi_mean": -61.4,
+   "rssi_std": 2.06,
+   "label": 1
+  },
+  {
+   "rssi_mean": -42.7,
+   "rssi_std": 2.19,
+   "label": 0
+  },
+  {
+   "rssi_mean": -63.3,
+   "rssi_std": 1.73,
+   "label": 0
+  },
+  {
+   "rssi_mean": -68.9,
+   "rssi_std": 8.47,
+   "label": 1
+  },
+  {
+   "rssi_mean": -45.9,
+   "rssi_std": 1.51,
+   "label": 0
+  },
+  {
+   "rssi_mean": -60.0,
+   "rssi_std": 1.84,
+   "label": 0
+  },
+  {
+   "rssi_mean": -50.5,
+   "rssi_std": 2.54,
+   "label": 0
+  },
+  {
+   "rssi_mean": -47.5,
+   "rssi_std": 1.02,
+   "label": 0
+  },
+  {
+   "rssi_mean": -83.9,
+   "rssi_std": 5.94,
+   "label": 1
+  },
+  {
+   "rssi_mean": -59.9,
+   "rssi_std": 1.22,
+   "label": 0
+  },
+  {
+   "rssi_mean": -69.5,
+   "rssi_std": 2.2,
+   "label": 0
+  },
+  {
+   "rssi_mean": -36.7,
+   "rssi_std": 0.78,
+   "label": 0
+  },
+  {
+   "rssi_mean": -58.1,
+   "rssi_std": 1.37,
+   "label": 0
+  },
+  {
+   "rssi_mean": -41.8,
+   "rssi_std": 2.27,
+   "label": 0
+  },
+  {
+   "rssi_mean": -71.8,
+   "rssi_std": 4.12,
+   "label": 1
+  },
+  {
+   "rssi_mean": -62.1,
+   "rssi_std": 2.88,
+   "label": 0
+  },
+  {
+   "rssi_mean": -27.4,
+   "rssi_std": 0.8,
+   "label": 0
+  },
+  {
+   "rssi_mean": -46.3,
+   "rssi_std": 0.9,
+   "label": 0
+  },
+  {
+   "rssi_mean": -60.0,
+   "rssi_std": 2.76,
+   "label": 1
+  },
+  {
+   "rssi_mean": -62.7,
+   "rssi_std": 3.16,
+   "label": 1
+  },
+  {
+   "rssi_mean": -57.1,
+   "rssi_std": 2.47,
+   "label": 0
+  },
+  {
+   "rssi_mean": -56.4,
+   "rssi_std": 1.8,
+   "label": 0
+  },
+  {
+   "rssi_mean": -52.9,
+   "rssi_std": 0.83,
+   "label": 0
+  },
+  {
+   "rssi_mean": -59.1,
+   "rssi_std": 0.94,
+   "label": 0
+  },
+  {
+   "rssi_mean": -84.3,
+   "rssi_std": 7.72,
+   "label": 1
+  },
+  {
+   "rssi_mean": -80.5,
+   "rssi_std": 5.24,
+   "label": 1
+  },
+  {
+   "rssi_mean": -66.4,
+   "rssi_std": 1.11,
+   "label": 0
+  },
+  {
+   "rssi_mean": -46.6,
+   "rssi_std": 1.2,
+   "label": 0
+  },
+  {
+   "rssi_mean": -59.4,
+   "rssi_std": 6.61,
+   "label": 1
+  },
+  {
+   "rssi_mean": -71.9,
+   "rssi_std": 4.89,
+   "label": 1
+  },
+  {
+   "rssi_mean": -39.4,
+   "rssi_std": 2.42,
+   "label": 0
+  },
+  {
+   "rssi_mean": -63.8,
+   "rssi_std": 1.83,
+   "label": 0
+  },
+  {
+   "rssi_mean": -74.3,
+   "rssi_std": 3.0,
+   "label": 0
+  },
+  {
+   "rssi_mean": -64.1,
+   "rssi_std": 7.31,
+   "label": 1
+  },
+  {
+   "rssi_mean": -53.7,
+   "rssi_std": 1.19,
+   "label": 0
+  },
+  {
+   "rssi_mean": -55.5,
+   "rssi_std": 1.43,
+   "label": 0
+  },
+  {
+   "rssi_mean": -58.6,
+   "rssi_std": 1.56,
+   "label": 0
+  },
+  {
+   "rssi_mean": -89.2,
+   "rssi_std": 4.71,
+   "label": 1
+  },
+  {
+   "rssi_mean": -80.9,
+   "rssi_std": 3.08,
+   "label": 1
+  },
+  {
+   "rssi_mean": -44.0,
+   "rssi_std": 1.84,
+   "label": 0
+  },
+  {
+   "rssi_mean": -62.4,
+   "rssi_std": 4.41,
+   "label": 1
+  },
+  {
+   "rssi_mean": -54.4,
+   "rssi_std": 1.8,
+   "label": 0
+  },
+  {
+   "rssi_mean": -80.2,
+   "rssi_std": 4.92,
+   "label": 1
+  },
+  {
+   "rssi_mean": -65.1,
+   "rssi_std": 6.59,
+   "label": 1
+  },
+  {
+   "rssi_mean": -63.2,
+   "rssi_std": 1.08,
+   "label": 0
+  },
+  {
+   "rssi_mean": -59.3,
+   "rssi_std": 7.01,
+   "label": 1
+  },
+  {
+   "rssi_mean": -43.1,
+   "rssi_std": 2.39,
+   "label": 0
+  },
+  {
+   "rssi_mean": -74.9,
+   "rssi_std": 4.06,
+   "label": 1
+  },
+  {
+   "rssi_mean": -41.5,
+   "rssi_std": 2.06,
+   "label": 1
+  },
+  {
+   "rssi_mean": -63.5,
+   "rssi_std": 5.2,
+   "label": 1
+  },
+  {
+   "rssi_mean": -75.4,
+   "rssi_std": 2.91,
+   "label": 1
+  },
+  {
+   "rssi_mean": -72.2,
+   "rssi_std": 7.3,
+   "label": 1
+  },
+  {
+   "rssi_mean": -68.0,
+   "rssi_std": 5.12,
+   "label": 1
+  },
+  {
+   "rssi_mean": -61.8,
+   "rssi_std": 2.93,
+   "label": 0
+  },
+  {
+   "rssi_mean": -57.8,
+   "rssi_std": 2.68,
+   "label": 1
+  },
+  {
+   "rssi_mean": -58.8,
+   "rssi_std": 1.08,
+   "label": 0
+  }
+ ],
+ "dataset": {
+  "n_total": 3000,
+  "n_los": 1501,
+  "n_nlos": 1499,
+  "n_synthetic": 3000,
+  "n_user": 0,
+  "n_train": 2250,
+  "n_test": 750,
+  "window": 10,
+  "features": [
+   "rssi_curr",
+   "rssi_mean",
+   "rssi_std",
+   "rssi_min",
+   "rssi_max",
+   "rssi_diff"
+  ]
+ },
+ "trained_at": "2026-12-13T23:54:04"
+}

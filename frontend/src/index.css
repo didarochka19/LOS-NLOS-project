@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Строгие правила дизайн-системы: никаких теней, размытий, свечений */
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0b0f17;
+  color: #cbd5e1;
+  font-family: Geist, Inter, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono,
+.num,
+table,
+code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 2px;
+}
+
+/* Recharts: подписи осей и подсказки — моноширинным шрифтом */
+.recharts-text,
+.recharts-cartesian-axis-tick-value,
+.recharts-legend-item-text {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+}
+.recharts-surface:focus,
+.recharts-wrapper:focus,
+svg:focus {
+  outline: none;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-8 select-none items-center justify-center gap-2 rounded px-3 font-mono text-label-md uppercase transition-colors duration-75 ease-linear disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-hover;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-transparent text-ink-muted hover:bg-plane2 hover:text-ink;
+  }
+  .btn-los {
+    @apply btn border border-los/60 bg-transparent text-los hover:bg-los/10;
+  }
+  .btn-nlos {
+    @apply btn border border-nlos/60 bg-transparent text-nlos hover:bg-nlos/10;
+  }
+  .label-sm {
+    @apply font-mono text-label-sm;
+  }
+  .label-md {
+    @apply font-mono text-label-md;
+  }
+}
