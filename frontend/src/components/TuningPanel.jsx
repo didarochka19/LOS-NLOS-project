@@ -59,7 +59,7 @@ function DeltaBadge({ diff }) {
 }
 
 export default function TuningPanel({ notify, onActivated, onMetricsChanged }) {
-  const { t, units, translateVersionLabel } = useI18n();
+  const { lang, t, units, translateVersionLabel } = useI18n();
   const [state, setState] = useState(null);
   const [error, setError] = useState(null);
   const [selectedKey, setSelectedKey] = useState('rf');
@@ -544,7 +544,9 @@ export default function TuningPanel({ notify, onActivated, onMetricsChanged }) {
           {isSameVersion && (
             <div className="border-b border-line bg-canvas px-4 py-2 text-body-sm text-ink-muted">
               {t('tuning.sameHint1')}
-              <span className="font-mono text-ink">«{t('tuning.trainBtn')}»</span>
+              <span className="font-mono text-ink">
+                {lang === 'en' ? `"${t('tuning.trainBtn')}"` : `«${t('tuning.trainBtn')}»`}
+              </span>
               {t('tuning.sameHint2')}
             </div>
           )}
