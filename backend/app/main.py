@@ -24,7 +24,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-from .coverage import build_coverage
+from .coverage import build_coverage, classify_points, measure_point
 from .eda import build_eda
 from .ml import FEATURES, LABEL_TO_INT, WINDOW, generate_dataset, rolling_features, store, window_features
 from .telemetry import telemetry
@@ -211,6 +211,21 @@ class ManualContributionIn(BaseModel):
         return self
 
 
+class CoverageMeasureIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    x: float = Field(..., ge=0.0, le=100.0)
+    y: float = Field(..., ge=0.0, le=100.0)
+    point_id: Optional[str] = Field(None, max_length=24)
+    zone: Optional[str] = Field(None, max_length=80)
+    use_live: bool = True
+    seed: Optional[int] = Field(None, ge=0, le=2_147_483_647)
+
+
+class CoverageClassifyIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    points: list[dict] = Field(..., min_length=1, max_length=500)
+
+
 # ---------------------------------------------------------------------------
 # Телеметрия
 # ---------------------------------------------------------------------------
@@ -368,6 +383,38 @@ def tuning_reset():
 @app.get("/api/coverage")
 def coverage(seed: int = Query(7, ge=0, le=1_000_000)):
     return build_coverage(seed)
+
+
+@app.post("/api/coverage/measure")
+def coverage_measure(body: CoverageMeasureIn):
+    live_win = None
+    live_src = "sim"
+    if body.use_live:
+        with telemetry.lock:
+            recent = list(telemetry.samples)[-WINDOW:]
+            if len(recent) >= 2 and recent[-1].get("source") == "wifi":
+                live_win = [float(s["rssi"]) for s in recent]
+                live_src = "wifi"
+    try:
+        return measure_point(
+            x=body.x,
+            y=body.y,
+            point_id=body.point_id or f"PT-{uuid.uuid4().hex[:4].upper()}",
+            zone=body.zone,
+            live_window=live_win,
+            live_source=live_src,
+            seed=body.seed,
+        )
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+@app.post("/api/coverage/classify")
+def coverage_classify(body: CoverageClassifyIn):
+    points = classify_points(body.points)
+    if not points:
+        raise HTTPException(400, "В JSON не найдено ни одной корректной точки внутри контура аудитории")
+    return {"points": points, "count": len(points)}
 
 
 # ---------------------------------------------------------------------------
