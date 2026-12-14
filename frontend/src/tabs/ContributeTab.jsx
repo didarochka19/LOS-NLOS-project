@@ -275,8 +275,8 @@ export default function ContributeTab({ telemetry, notify, onRetrained }) {
     if (src === 'manual') return t('contribute.srcManual');
     if (src === 'csv') return t('contribute.srcCsv');
     if (src === 'live_window') return t('contribute.srcLiveWin');
-    if (src?.startsWith('real')) return t('contribute.srcRealWifi');
-    if (src?.startsWith('sim')) return t('contribute.srcSim');
+    if (src === 'wifi' || src?.startsWith('real')) return t('contribute.srcRealWifi');
+    if (src?.startsWith('sim') || src === 'fallback') return t('contribute.srcSim');
     return src || '—';
   };
 

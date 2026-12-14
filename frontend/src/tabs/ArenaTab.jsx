@@ -30,9 +30,13 @@ import { useI18n } from '../i18n.jsx';
 
 const RF_COLOR = '#94A3B8';
 
-export default function ArenaTab({ onActivated, notify }) {
+export default function ArenaTab({ initialSubTab = 'overview', onActivated, notify }) {
   const { t, units, features } = useI18n();
-  const [subTab, setSubTab] = useState('overview');
+  const [subTab, setSubTab] = useState(initialSubTab);
+
+  useEffect(() => {
+    setSubTab(initialSubTab);
+  }, [initialSubTab]);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [training, setTraining] = useState(false);
