@@ -8,6 +8,7 @@ import CoverageTab from './tabs/CoverageTab.jsx';
 import CsvTab from './tabs/CsvTab.jsx';
 import EdaTab from './tabs/EdaTab.jsx';
 import ContributeTab from './tabs/ContributeTab.jsx';
+import TeamTab from './tabs/TeamTab.jsx';
 
 const TAB_IDS = [
   { id: 'live', code: '01' },
@@ -16,6 +17,7 @@ const TAB_IDS = [
   { id: 'csv', code: '04' },
   { id: 'eda', code: '05' },
   { id: 'contribute', code: '06' },
+  { id: 'team', code: '07' },
 ];
 
 function useClock() {
@@ -30,6 +32,7 @@ function useClock() {
 export default function App() {
   const { lang, setLang, locale, t, units } = useI18n();
   const [tab, setTab] = useState('live');
+  const [arenaSubTab, setArenaSubTab] = useState('overview');
   const [model, setModelState] = useState('rf');
   const [modelsInfo, setModelsInfo] = useState(null);
   const [telemetry, setTelemetry] = useState(null);
@@ -54,6 +57,14 @@ export default function App() {
   const handleModelActivated = useCallback((info) => {
     if (info?.active_key) setModelState(info.active_key);
     if (info?.models) setModelsInfo({ active_key: info.active_key, models: info.models });
+  }, []);
+
+  const navigateTo = useCallback((nextTab, subTab = null) => {
+    if (nextTab === 'arena') {
+      setArenaSubTab(subTab || 'overview');
+    }
+    setTab(nextTab);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const refresh = useCallback(async () => {
@@ -110,7 +121,7 @@ export default function App() {
     <div className="flex min-h-screen flex-col bg-canvas">
       {/* ---------- Верхняя панель ---------- */}
       <header className="sticky top-0 z-30 border-b border-plane2 bg-plane1">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2 xl:flex-nowrap xl:px-6">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2 xl:px-6">
           <div className="flex shrink-0 items-center gap-2.5">
             <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden>
               <rect x="0.5" y="0.5" width="31" height="31" rx="4" fill="#0B0F17" stroke="#334155" />
@@ -120,17 +131,20 @@ export default function App() {
             </svg>
             <div className="leading-tight">
               <div className="font-head text-[16px] font-semibold tracking-tight text-ink">LOS/NLOS Lab</div>
-              <div className="max-w-[200px] truncate text-[10px] leading-3.5 text-ink-dim">{t('subtitle')}</div>
+              <div className="max-w-[260px] truncate text-[10px] leading-3.5 text-ink-dim">{t('subtitle')}</div>
             </div>
           </div>
 
-          <nav className="order-3 flex w-full gap-1 overflow-x-auto xl:order-none xl:w-auto" aria-label={t('navAria')}>
+          <nav className="order-3 flex w-full flex-wrap gap-1 border-t border-plane2/80 pt-2" aria-label={t('navAria')}>
             {TAB_IDS.map((item) => (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setTab(item.id)}
-                className={`flex h-8 shrink-0 items-center gap-1.5 rounded border px-2 text-[13px] leading-5 transition-colors duration-75 ease-linear ${
+                onClick={() => {
+                  if (item.id === 'arena') setArenaSubTab('overview');
+                  setTab(item.id);
+                }}
+                className={`flex h-8 shrink-0 items-center gap-1.5 rounded border px-2.5 text-[13px] leading-5 transition-colors duration-75 ease-linear ${
                   tab === item.id
                     ? 'border-accent bg-accent/10 text-ink'
                     : 'border-transparent text-ink-muted hover:border-line hover:bg-plane2 hover:text-ink'
@@ -210,12 +224,21 @@ export default function App() {
           <LiveTab telemetry={telemetry} model={model} setModel={setModel} modelsInfo={modelsInfo} notify={notify} refresh={refresh} />
         )}
         {tab === 'arena' && (
-          <ArenaTab model={model} setModel={setModel} onActivated={handleModelActivated} notify={notify} />
+          <ArenaTab
+            initialSubTab={arenaSubTab}
+            model={model}
+            setModel={setModel}
+            onActivated={handleModelActivated}
+            notify={notify}
+          />
         )}
-        {tab === 'map' && <CoverageTab model={model} setModel={setModel} notify={notify} />}
+        {tab === 'map' && (
+          <CoverageTab model={model} setModel={setModel} telemetry={telemetry} modelsInfo={modelsInfo} notify={notify} />
+        )}
         {tab === 'csv' && <CsvTab model={model} setModel={setModel} modelsInfo={modelsInfo} notify={notify} />}
         {tab === 'eda' && <EdaTab notify={notify} />}
         {tab === 'contribute' && <ContributeTab telemetry={telemetry} notify={notify} onRetrained={refresh} />}
+        {tab === 'team' && <TeamTab onNavigate={navigateTo} />}
       </main>
 
       <footer className="border-t border-plane2 bg-plane1 px-4 py-2 xl:px-8">

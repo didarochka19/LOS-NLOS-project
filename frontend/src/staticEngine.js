@@ -2,6 +2,21 @@
 // Использует реальные экспортированные веса обученных моделей scikit-learn (SVM RBF и Random Forest),
 // реальную статистику EDA (3000 строк) и точный порт 2D-карты покрытия (Лианг–Барски).
 import bundle from './data/staticBundle.json';
+import {
+  COLUMNS,
+  DOOR,
+  INITIAL_POINTS,
+  ROOM,
+  SCALE,
+  TEACHER_DESK,
+  TX,
+  WHITEBOARD,
+  findReflection,
+  getBlockers,
+  inferZoneName,
+  isInsideColumn,
+  isInsideRoom,
+} from './utils/classroomGeometry.js';
 
 const FEATURES = ['rssi_curr', 'rssi_mean', 'rssi_std', 'rssi_min', 'rssi_max', 'rssi_diff'];
 const STORAGE_CONTRIB = 'los_nlos_contributions_v1';
@@ -536,6 +551,8 @@ function tickTelemetry() {
     seq: tel.seq,
     ts,
     rssi,
+    std: Number(feats.rssi_std.toFixed(2)),
+    n_window: winVals.length,
     rate,
     rtt_ms: rtt,
     rx_kbps: Number((isNlos ? 420 + liveRng.uniform(0, 280) : 1250 + liveRng.uniform(0, 450)).toFixed(1)),
@@ -563,10 +580,34 @@ function tickTelemetry() {
       sm.confSum += v.confidence;
 
       if (tel.lastLabel[k] === null) {
-        tel.events[k].unshift({ ts, type: 'start', to: v.label, rssi, confidence: v.confidence });
+        tel.events[k].unshift({
+          seq: tel.seq,
+          ts,
+          label: v.label,
+          first: true,
+          type: 'start',
+          to: v.label,
+          rssi,
+          std: Number(feats.rssi_std.toFixed(2)),
+          rtt_ms: rtt,
+          conf: v.confidence,
+          confidence: v.confidence,
+        });
       } else if (tel.lastLabel[k] !== v.label) {
         sm.transitions += 1;
-        tel.events[k].unshift({ ts, type: v.label === 'NLOS' ? 'to_nlos' : 'to_los', to: v.label, rssi, confidence: v.confidence });
+        tel.events[k].unshift({
+          seq: tel.seq,
+          ts,
+          label: v.label,
+          first: false,
+          type: v.label === 'NLOS' ? 'to_nlos' : 'to_los',
+          to: v.label,
+          rssi,
+          std: Number(feats.rssi_std.toFixed(2)),
+          rtt_ms: rtt,
+          conf: v.confidence,
+          confidence: v.confidence,
+        });
         if (tel.events[k].length > 50) tel.events[k].pop();
       }
       tel.lastLabel[k] = v.label;
@@ -626,6 +667,8 @@ function buildTelemetrySnapshot() {
     const sm = tel.statsModels[k];
     const tot = sm.los + sm.nlos;
     modelsStats[k] = {
+      n_los: sm.los,
+      n_nlos: sm.nlos,
       los_count: sm.los,
       nlos_count: sm.nlos,
       los_pct: tot ? Number(((100 * sm.los) / tot).toFixed(1)) : 0,
@@ -675,7 +718,9 @@ function buildTelemetrySnapshot() {
     },
     link: {
       up: true,
+      wifi_up: true,
       name: 'Simulated Radio Link',
+      adapter_name: 'Wi-Fi (sim)',
       rx_link_mbps: cur?.rate ?? 144.4,
       tx_link_mbps: cur?.rate ?? 144.4,
       rtt_ms: cur?.rtt_ms ?? 6.5,
@@ -695,6 +740,28 @@ function buildTelemetrySnapshot() {
         std: stdRssi != null ? Number(stdRssi.toFixed(2)) : null,
         p95_std: n ? Number(stdSorted[Math.floor(0.95 * (n - 1))].toFixed(2)) : null,
       },
+      std_rolling: n
+        ? {
+            mean: Number((tel.allStd.reduce((a, b) => a + b, 0) / n).toFixed(2)),
+            max: Number(stdSorted[n - 1].toFixed(2)),
+            p95: Number(stdSorted[Math.floor(0.95 * (n - 1))].toFixed(2)),
+          }
+        : null,
+      rtt: {
+        current: cur?.rtt_ms ?? null,
+        mean: cur?.rtt_ms ?? null,
+        max: cur?.rtt_ms ? Number((cur.rtt_ms * 1.4).toFixed(1)) : null,
+        jitter: tel.scenario === 'nlos' ? 4.2 : 1.1,
+        loss_pct: 0,
+        sent: n,
+        lost: 0,
+      },
+      traffic: {
+        rx_kbps: cur?.rx_kbps ?? null,
+        tx_kbps: cur?.tx_kbps ?? null,
+        rx_total_mb: Number((n * 0.14).toFixed(2)),
+        tx_total_mb: Number((n * 0.03).toFixed(2)),
+      },
       network: {
         rtt_mean: cur?.rtt_ms ?? null,
         rtt_max: cur?.rtt_ms ? Number((cur.rtt_ms * 1.4).toFixed(1)) : null,
@@ -706,6 +773,7 @@ function buildTelemetrySnapshot() {
         tx_mb: Number((n * 0.03).toFixed(2)),
       },
       agreement_pct: tel.totalEvalSamples ? Number(((100 * tel.agreeCount) / tel.totalEvalSamples).toFixed(1)) : null,
+      model_agreement_pct: tel.totalEvalSamples ? Number(((100 * tel.agreeCount) / tel.totalEvalSamples).toFixed(1)) : null,
       models: modelsStats,
     },
     events: tel.events,
@@ -729,115 +797,221 @@ function buildTelemetrySnapshot() {
 }
 
 // ---------------------------------------------------------------------------
-// Карта покрытия 2D (точный порт backend/app/coverage.py)
+// Карта покрытия 2D (точный порт backend/app/coverage.py, viewBox 0 0 100 100)
 // ---------------------------------------------------------------------------
-const ROOM = { width: 20.0, height: 12.0, name: 'Аудитория 305' };
-const AP = { x: 2.5, y: 9.0, name: 'Точка доступа AP-01', tx_dbm: 20 };
-const OBSTACLES = [
-  { id: 'OB-1', name: 'Несущая колонна (бетон)', x: 7.0, y: 5.0, w: 1.0, h: 1.0, atten: 14 },
-  { id: 'OB-2', name: 'Металлический стеллаж', x: 5.0, y: 1.2, w: 3.2, h: 0.7, atten: 16 },
-  { id: 'OB-3', name: 'Шкаф с оборудованием', x: 10.5, y: 7.6, w: 1.2, h: 3.2, atten: 12 },
-  { id: 'OB-4', name: 'Перегородка (гипсокартон)', x: 14.0, y: 0.0, w: 0.3, h: 6.8, atten: 8 },
-  { id: 'OB-5', name: 'Серверная стойка', x: 16.6, y: 9.0, w: 1.4, h: 1.6, atten: 18 },
-];
+const MCS_SNR = [2.0, 5.0, 9.0, 11.0, 15.0, 18.0, 20.0, 25.0];
+const MCS_RATE = [14.4, 28.9, 43.3, 57.8, 86.7, 115.6, 130.0, 144.4];
 
-function segHitsRect(x1, y1, x2, y2, r) {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const p = [-dx, dx, -dy, dy];
-  const q = [x1 - r.x, r.x + r.w - x1, y1 - r.y, r.y + r.h - y1];
-  let u1 = 0;
-  let u2 = 1;
-  for (let i = 0; i < 4; i++) {
-    if (p[i] === 0) {
-      if (q[i] < 0) return false;
-    } else {
-      const t = q[i] / p[i];
-      if (p[i] < 0) u1 = Math.max(u1, t);
-      else u2 = Math.min(u2, t);
-    }
+function computeChannelMetrics(rssiMean, rssiStd, distM, isLos, rng) {
+  const noise = -95.0 + rng.normal(0, 0.6);
+  const snr = Number(Math.max(4.0, rssiMean - noise).toFixed(1));
+  const penalty = isLos ? rng.uniform(0.2, 1.2) : rng.uniform(2.5, 5.5);
+  const effSnr = snr - penalty - 0.35 * rssiStd;
+  let idx = -1;
+  for (let i = 0; i < MCS_SNR.length; i++) {
+    if (effSnr >= MCS_SNR[i]) idx = i;
   }
-  return u1 <= u2;
+  const linkSpeed = idx >= 0 ? MCS_RATE[idx] : 6.5;
+  const delayRaw = isLos
+    ? clip(14.5 + 1.5 * distM + 1.8 * rssiStd + rng.normal(0, 1.2), 14.0, 32.0)
+    : clip(50.0 + 3.1 * distM + 3.0 * rssiStd + rng.normal(0, 2.8), 55.0, 98.0);
+  return {
+    snr_db: snr,
+    delay_spread_ns: Number(delayRaw.toFixed(1)),
+    link_speed_mbps: linkSpeed,
+  };
 }
 
-function getBlockers(x1, y1, x2, y2) {
-  return OBSTACLES.filter((o) => segHitsRect(x1, y1, x2, y2, o));
-}
+function synthClassroomWindow(rng, isLos, distM, atten) {
+  const n = 10;
+  let targetMean;
+  let targetSigma;
+  const raw = new Array(n);
+  for (let i = 0; i < n; i++) raw[i] = rng.normal(0, 1);
 
-function insideAny(x, y, pad = 0.35) {
-  return OBSTACLES.some((o) => x >= o.x - pad && x <= o.x + o.w + pad && y >= o.y - pad && y <= o.y + o.h + pad);
-}
-
-function findReflection(px, py) {
-  const W = ROOM.width;
-  const H = ROOM.height;
-  let best = null;
-  const mirrors = [
-    ['x', 0],
-    ['x', W],
-    ['y', 0],
-    ['y', H],
-  ];
-  for (const [axis, c] of mirrors) {
-    let rx;
-    let ry;
-    if (axis === 'x') {
-      const mx = 2 * c - AP.x;
-      if (mx === px) continue;
-      const t = (c - mx) / (px - mx);
-      rx = c;
-      ry = AP.y + t * (py - AP.y);
-      if (ry < 0 || ry > H) continue;
-    } else {
-      const my = 2 * c - AP.y;
-      if (my === py) continue;
-      const t = (c - my) / (py - my);
-      rx = AP.x + t * (px - AP.x);
-      ry = c;
-      if (rx < 0 || rx > W) continue;
-    }
-    if (getBlockers(AP.x, AP.y, rx, ry).length || getBlockers(rx, ry, px, py).length) continue;
-    const len = Math.hypot(rx - AP.x, ry - AP.y) + Math.hypot(px - rx, py - ry);
-    if (!best || len < best.length) best = { x: Number(rx.toFixed(2)), y: Number(ry.toFixed(2)), length: Number(len.toFixed(2)) };
+  if (isLos) {
+    targetMean = clip(-38.0 - 23.0 * Math.log10(Math.max(distM, 1.0)) + rng.normal(0, 0.9), -58.0, -42.0);
+    targetSigma = clip(0.85 + 0.16 * distM + rng.uniform(-0.1, 0.2), 0.8, 2.05);
+  } else {
+    targetMean = clip(-38.0 - 23.0 * Math.log10(Math.max(distM, 1.0)) - atten - 1.5 + rng.normal(0, 1.1), -84.0, -70.0);
+    targetSigma = clip(3.6 + 0.24 * Math.max(0, distM - 4.0) + rng.uniform(0.1, 0.85), 3.6, 6.1);
+    const dipIdx = rng.randint(1, n - 1);
+    raw[dipIdx] -= 1.35;
   }
-  return best;
+
+  const meanRaw = raw.reduce((a, b) => a + b, 0) / n;
+  let sq = 0;
+  for (let i = 0; i < n; i++) sq += (raw[i] - meanRaw) ** 2;
+  const stdRaw = Math.sqrt(sq / n) || 1;
+  return raw.map((v) => Number(clip(targetMean + ((v - meanRaw) / stdRaw) * targetSigma, -98, -25).toFixed(1)));
+}
+
+function buildClassroomPoint({
+  id,
+  x,
+  y,
+  rng,
+  zone = null,
+  window = null,
+  featuresOverride = null,
+  snrOverride = null,
+  delayOverride = null,
+  linkSpeedOverride = null,
+  source = 'preset',
+  custom = false,
+}) {
+  const px = Number(Number(x).toFixed(2));
+  const py = Number(Number(y).toFixed(2));
+  const distM = Number((Math.hypot(px - TX.x, py - TX.y) / SCALE).toFixed(2));
+  const blockerHits = getBlockers(TX.x, TX.y, px, py);
+  const los = blockerHits.length === 0;
+  const blockerCols = blockerHits.map((b) => b.column);
+  const blockerIds = blockerCols.map((c) => c.id);
+  const atten = blockerCols.reduce((a, c) => a + c.atten, 0);
+  const hitPoint = blockerHits.length ? blockerHits[0].hit : null;
+
+  let win;
+  let feats;
+  if (Array.isArray(window) && window.length >= 2) {
+    win = window.slice(-10).map((v) => Number(Number(v).toFixed(1)));
+    feats = windowFeatures(win);
+  } else if (featuresOverride && FEATURES.every((f) => Number.isFinite(Number(featuresOverride[f])))) {
+    feats = Object.fromEntries(FEATURES.map((f) => [f, Number(featuresOverride[f])]));
+    const m = feats.rssi_mean;
+    const s = Math.max(0.2, feats.rssi_std);
+    const raw = Array.from({ length: 10 }, () => rng.normal(0, 1));
+    const mr = raw.reduce((a, b) => a + b, 0) / 10;
+    const sr = Math.sqrt(raw.reduce((a, b) => a + (b - mr) ** 2, 0) / 10) || 1;
+    win = raw.map((v) => Number(clip(m + ((v - mr) / sr) * s, -100, -20).toFixed(1)));
+    win[9] = Number(feats.rssi_curr.toFixed(1));
+  } else {
+    win = synthClassroomWindow(rng, los, distM, atten);
+    feats = windowFeatures(win);
+  }
+
+  const chan = computeChannelMetrics(feats.rssi_mean, feats.rssi_std, distM, los, rng);
+  const snrDb = snrOverride != null && Number.isFinite(Number(snrOverride)) ? Number(Number(snrOverride).toFixed(1)) : chan.snr_db;
+  const delayNs = delayOverride != null && Number.isFinite(Number(delayOverride)) ? Number(Number(delayOverride).toFixed(1)) : chan.delay_spread_ns;
+  const linkSpeed = linkSpeedOverride != null && Number.isFinite(Number(linkSpeedOverride)) ? Number(Number(linkSpeedOverride).toFixed(1)) : chan.link_speed_mbps;
+
+  const featsOut = {
+    ...Object.fromEntries(Object.entries(feats).map(([k, v]) => [k, Number(v.toFixed(2))])),
+    snr_db: snrDb,
+    delay_spread_ns: delayNs,
+    link_speed_mbps: linkSpeed,
+  };
+
+  return {
+    id,
+    zone: (zone && String(zone).trim()) || inferZoneName(px, py, blockerIds),
+    x: px,
+    y: py,
+    x_m: Number((px / SCALE).toFixed(2)),
+    y_m: Number((py / SCALE).toFixed(2)),
+    distance: distM,
+    distance_m: distM,
+    truth: los ? 'LOS' : 'NLOS',
+    blockers: blockerCols.map((c) => c.name),
+    blocker_ids: blockerIds,
+    attenuation: atten,
+    hit_point: hitPoint,
+    reflection: los ? null : findReflection(px, py, blockerHits),
+    features: featsOut,
+    snr_db: snrDb,
+    delay_spread_ns: delayNs,
+    link_speed_mbps: linkSpeed,
+    window: win,
+    verdict: predictVerdict(feats),
+    source,
+    custom,
+  };
 }
 
 function buildCoverageLocal(seed = 7) {
   const rng = makeRng(Number(seed) || 7);
-  const points = [];
-  let n = 0;
-  for (let yi = 0; yi < 5; yi++) {
-    const y = 1.0 + (yi * 10.0) / 4;
-    for (let xi = 0; xi < 8; xi++) {
-      const x = 1.4 + (xi * 17.2) / 7;
-      const px = clip(x + rng.uniform(-0.5, 0.5), 0.6, ROOM.width - 0.6);
-      const py = clip(y + rng.uniform(-0.4, 0.4), 0.6, ROOM.height - 0.6);
-      const d = Math.hypot(px - AP.x, py - AP.y);
-      if (insideAny(px, py) || d < 1.2) continue;
-      n += 1;
-      const blockers = getBlockers(AP.x, AP.y, px, py);
-      const los = blockers.length === 0;
-      const atten = blockers.reduce((a, o) => a + o.atten, 0);
-      const base = -36 - 21 * Math.log10(Math.max(d, 1.0)) - atten + rng.normal(0, 1.5);
-      const win = synthWindow(rng, los ? 0 : 1, base);
-      const feats = windowFeatures(win);
-      points.push({
-        id: `PT-${String(n).padStart(2, '0')}`,
-        x: Number(px.toFixed(2)),
-        y: Number(py.toFixed(2)),
-        distance: Number(d.toFixed(2)),
-        truth: los ? 'LOS' : 'NLOS',
-        blockers: blockers.map((o) => o.name),
-        attenuation: atten,
-        features: Object.fromEntries(Object.entries(feats).map(([k, v]) => [k, Number(v.toFixed(2))])),
-        window: win,
-        verdict: predictVerdict(feats),
-        reflection: los ? null : findReflection(px, py),
-      });
+  const points = INITIAL_POINTS.map((p) =>
+    buildClassroomPoint({
+      id: p.id,
+      x: p.x,
+      y: p.y,
+      rng,
+      zone: p.zone,
+      source: 'preset',
+      custom: false,
+    }),
+  );
+  return {
+    room: ROOM,
+    tx: TX,
+    ap: TX,
+    whiteboard: WHITEBOARD,
+    teacher_desk: TEACHER_DESK,
+    door: DOOR,
+    columns: COLUMNS,
+    obstacles: COLUMNS,
+    points,
+    window: 10,
+    seed: Number(seed) || 7,
+  };
+}
+
+function measureCoverageLocal({ x, y, point_id, zone = null, seed = null }) {
+  if (!isInsideRoom(x, y, 0.8)) throw new Error('Точка находится вне контура аудитории');
+  if (isInsideColumn(x, y, 0.4)) throw new Error('Нельзя поставить точку замера внутри бетонной колонны');
+  const rng = makeRng(seed ?? ((Date.now() ^ Math.round(x * 97 + y * 131)) >>> 0));
+  return buildClassroomPoint({
+    id: point_id || `PT-${Date.now().toString(36).slice(-3).toUpperCase()}`,
+    x,
+    y,
+    rng,
+    zone,
+    source: 'sim',
+    custom: true,
+  });
+}
+
+function classifyCoverageLocal(rawPoints) {
+  const rng = makeRng(101);
+  const out = [];
+  for (let i = 0; i < rawPoints.length; i++) {
+    const item = rawPoints[i];
+    const px = Number(item?.x);
+    const py = Number(item?.y);
+    if (!Number.isFinite(px) || !Number.isFinite(py)) continue;
+    if (!isInsideRoom(px, py, 0.2) || isInsideColumn(px, py, 0.1)) continue;
+    const pid = String(item.id || `PT-${String(i + 1).padStart(2, '0')}`).slice(0, 24);
+    let feats = item.features && typeof item.features === 'object' ? item.features : null;
+    if (!feats && Number.isFinite(Number(item.rssi_mean)) && Number.isFinite(Number(item.rssi_std))) {
+      const rm = Number(item.rssi_mean);
+      const rs = Math.max(0.1, Number(item.rssi_std));
+      feats = {
+        rssi_curr: Number.isFinite(Number(item.rssi_curr)) ? Number(item.rssi_curr) : rm,
+        rssi_mean: rm,
+        rssi_std: rs,
+        rssi_min: Number.isFinite(Number(item.rssi_min)) ? Number(item.rssi_min) : rm - 1.5 * rs,
+        rssi_max: Number.isFinite(Number(item.rssi_max)) ? Number(item.rssi_max) : rm + 1.5 * rs,
+        rssi_diff: Number.isFinite(Number(item.rssi_diff)) ? Number(item.rssi_diff) : 0,
+      };
     }
+    out.push(
+      buildClassroomPoint({
+        id: pid,
+        x: px,
+        y: py,
+        rng,
+        zone: item.zone ?? null,
+        window: Array.isArray(item.window) && item.window.length >= 2 ? item.window : null,
+        featuresOverride: feats,
+        snrOverride: item.snr_db ?? feats?.snr_db ?? null,
+        delayOverride: item.delay_spread_ns ?? feats?.delay_spread_ns ?? null,
+        linkSpeedOverride: item.link_speed_mbps ?? feats?.link_speed_mbps ?? null,
+        source: String(item.source || 'json').slice(0, 20),
+        custom: item.custom !== false,
+      }),
+    );
   }
-  return { room: ROOM, ap: AP, obstacles: OBSTACLES, points, window: 10, seed: Number(seed) || 7 };
+  if (!out.length) throw new Error('В JSON не найдено ни одной корректной точки внутри контура аудитории');
+  return { points: out, count: out.length };
 }
 
 // ---------------------------------------------------------------------------
@@ -1135,6 +1309,8 @@ export const staticApi = {
   },
 
   coverage: async (seed = 7) => buildCoverageLocal(seed),
+  coverageMeasure: async (body) => measureCoverageLocal(body),
+  coverageClassify: async (points) => classifyCoverageLocal(points),
 
   eda: async (includeUser = true) => {
     const out = JSON.parse(JSON.stringify(bundle.eda));

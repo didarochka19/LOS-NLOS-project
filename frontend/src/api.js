@@ -1,12 +1,43 @@
 // Клиент к API бэкенда (локально: прокси Vite /api → http://127.0.0.1:8000;
-// при заданном VITE_API_URL → внешний FastAPI; на статическом Netlify без бэкенда → встроенный ML-движок).
+// при заданном VITE_API_URL → внешний FastAPI; если Python-бэкенд не запущен или на Netlify → встроенный ML-движок).
 import { staticApi } from './staticEngine.js';
 
 const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const FORCE_STATIC = import.meta.env.VITE_USE_STATIC === 'true';
 const IS_LOCALHOST =
   typeof window !== 'undefined' &&
   (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-const USE_STATIC = !API_BASE && !IS_LOCALHOST;
+const INITIAL_STATIC = FORCE_STATIC || (!API_BASE && !IS_LOCALHOST);
+
+let backendMode = INITIAL_STATIC ? 'static' : 'unknown';
+let healthCheckPromise = null;
+
+async function ensureBackendMode() {
+  if (backendMode !== 'unknown') return backendMode;
+  if (!healthCheckPromise) {
+    healthCheckPromise = (async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 1200);
+      try {
+        const res = await fetch(`${API_BASE}/api/health`, { signal: controller.signal });
+        if (res.ok) {
+          const data = await res.json().catch(() => null);
+          if (data?.status === 'ok') {
+            backendMode = 'http';
+            return 'http';
+          }
+        }
+      } catch {
+        /* ignore — fallback to built-in ML engine */
+      } finally {
+        clearTimeout(timer);
+      }
+      backendMode = !API_BASE ? 'static' : 'http';
+      return backendMode;
+    })();
+  }
+  return healthCheckPromise;
+}
 
 async function request(path, options = {}) {
   let res;
@@ -62,6 +93,8 @@ const httpApi = {
 
   // Карта покрытия
   coverage: (seed) => request(`/api/coverage?seed=${seed}`),
+  coverageMeasure: (body) => post('/api/coverage/measure', body),
+  coverageClassify: (points) => post('/api/coverage/classify', { points }),
 
   // EDA
   eda: (includeUser = true, bins = 30, scatterN = 1500) =>
@@ -93,7 +126,32 @@ const httpApi = {
   clearContributions: () => request('/api/contributions', { method: 'DELETE' }),
 };
 
-export const api = USE_STATIC ? staticApi : httpApi;
+// Прокси автоматически использует FastAPI при его доступности и прозрачно переключается
+// на встроенный клиентский ML-движок (экспортированные веса SVM/RF), если бэкенд не запущен.
+const SYNC_URL_KEYS = new Set(['downloadUrl', 'sampleCsvUrl', 'csvTemplateUrl', 'downloadTelemetry']);
+
+export const api = new Proxy(httpApi, {
+  get(target, prop) {
+    if (prop === 'isStatic') return backendMode === 'static';
+    if (prop === 'telemetryExportUrl') {
+      return backendMode === 'static' ? staticApi.telemetryExportUrl : httpApi.telemetryExportUrl;
+    }
+    if (SYNC_URL_KEYS.has(prop)) {
+      return (...args) => {
+        const impl = backendMode === 'static' ? staticApi : httpApi;
+        return typeof impl[prop] === 'function' ? impl[prop](...args) : '#';
+      };
+    }
+    if (typeof target[prop] === 'function') {
+      return async (...args) => {
+        const mode = await ensureBackendMode();
+        const impl = mode === 'static' ? staticApi : httpApi;
+        return impl[prop](...args);
+      };
+    }
+    return target[prop];
+  },
+});
 
 export const COLORS = {
   canvas: '#0B0F17',
